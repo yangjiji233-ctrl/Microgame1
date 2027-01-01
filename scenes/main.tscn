@@ -1,0 +1,157 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="code"]
+[ext_resource type="Texture2D" path="res://art/menu_background.png" id="bg"]
+[ext_resource type="Texture2D" path="res://art/paper_roll.png" id="paper"]
+[ext_resource type="Texture2D" path="res://art/title_zh.png" id="zh_title"]
+[ext_resource type="Texture2D" path="res://art/language_zh.png" id="zh_lang"]
+[ext_resource type="Texture2D" path="res://art/buttons_zh.png" id="zh_items"]
+[ext_resource type="Texture2D" path="res://art/doodle_zh.png" id="decor"]
+[ext_resource type="Texture2D" path="res://art/menu_pipe_zh.png" id="zh_pipe"]
+[ext_resource type="Texture2D" path="res://art/title_en.png" id="en_title"]
+[ext_resource type="Texture2D" path="res://art/language_en.png" id="en_lang"]
+[ext_resource type="Texture2D" path="res://art/buttons_en.png" id="en_items"]
+
+[sub_resource type="StyleBoxEmpty" id="clear"]
+
+[node name="Main" type="Control"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640
+offset_top = -360
+offset_right = 640
+offset_bottom = 360
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("code")
+
+[node name="Menu" type="Control" parent="."]
+offset_right = 1280
+offset_bottom = 720
+
+[node name="Background" type="Sprite2D" parent="Menu"]
+position = Vector2(640, 360)
+texture_repeat = 3
+texture = ExtResource("bg")
+region_enabled = true
+region_rect = Rect2(-640, -360, 2560, 1440)
+
+[node name="Roll" type="Sprite2D" parent="Menu"]
+position = Vector2(640, 360)
+texture = ExtResource("paper")
+
+[node name="English" type="Node2D" parent="Menu"]
+
+[node name="Title" type="Sprite2D" parent="Menu/English"]
+position = Vector2(640, 360)
+texture = ExtResource("en_title")
+
+[node name="Options" type="Sprite2D" parent="Menu/English"]
+position = Vector2(640, 360)
+texture = ExtResource("en_items")
+
+[node name="Language" type="Sprite2D" parent="Menu/English"]
+position = Vector2(640, 360)
+texture = ExtResource("en_lang")
+
+[node name="Chinese" type="Node2D" parent="Menu"]
+visible = false
+
+[node name="PipeDetail" type="Sprite2D" parent="Menu/Chinese"]
+position = Vector2(932, 200)
+texture = ExtResource("zh_pipe")
+
+[node name="Title" type="Sprite2D" parent="Menu/Chinese"]
+position = Vector2(640, 360)
+texture = ExtResource("zh_title")
+
+[node name="Options" type="Sprite2D" parent="Menu/Chinese"]
+position = Vector2(640, 360)
+texture = ExtResource("zh_items")
+
+[node name="Language" type="Sprite2D" parent="Menu/Chinese"]
+position = Vector2(640, 360)
+texture = ExtResource("zh_lang")
+
+[node name="Decoration" type="Sprite2D" parent="Menu/Chinese"]
+position = Vector2(640, 360)
+texture = ExtResource("decor")
+
+[node name="Start" type="Button" parent="Menu"]
+offset_left = 780
+offset_top = 456
+offset_right = 1032
+offset_bottom = 550
+mouse_default_cursor_shape = 2
+focus_neighbor_top = NodePath("../Language")
+focus_neighbor_bottom = NodePath("../Exit")
+focus_neighbor_left = NodePath("../Language")
+focus_neighbor_right = NodePath("../Language")
+accessibility_name = "Start / 开始"
+theme_override_styles/normal = SubResource("clear")
+theme_override_styles/hover = SubResource("clear")
+theme_override_styles/pressed = SubResource("clear")
+theme_override_styles/focus = SubResource("clear")
+
+[node name="Arrow" type="Polygon2D" parent="Menu/Start"]
+visible = false
+position = Vector2(-16, 51)
+color = Color(0.45,0.255,0.16,1)
+polygon = PackedVector2Array(-12,-11, 6,0, -13,11, -9,0)
+
+[node name="Exit" type="Button" parent="Menu"]
+offset_left = 792
+offset_top = 550
+offset_right = 996
+offset_bottom = 662
+mouse_default_cursor_shape = 2
+focus_neighbor_top = NodePath("../Start")
+focus_neighbor_bottom = NodePath("../Language")
+focus_neighbor_left = NodePath("../Language")
+focus_neighbor_right = NodePath("../Language")
+accessibility_name = "Quit / 退出"
+theme_override_styles/normal = SubResource("clear")
+theme_override_styles/hover = SubResource("clear")
+theme_override_styles/pressed = SubResource("clear")
+theme_override_styles/focus = SubResource("clear")
+
+[node name="Arrow" type="Polygon2D" parent="Menu/Exit"]
+visible = false
+position = Vector2(-16, 61)
+color = Color(0.45,0.255,0.16,1)
+polygon = PackedVector2Array(-12,-11, 6,0, -13,11, -9,0)
+
+[node name="Language" type="Button" parent="Menu"]
+offset_left = 99
+offset_top = 520
+offset_right = 298
+offset_bottom = 621
+mouse_default_cursor_shape = 2
+focus_neighbor_top = NodePath("../Exit")
+focus_neighbor_bottom = NodePath("../Start")
+focus_neighbor_left = NodePath("../Start")
+focus_neighbor_right = NodePath("../Start")
+accessibility_name = "Language / 语言"
+theme_override_styles/normal = SubResource("clear")
+theme_override_styles/hover = SubResource("clear")
+theme_override_styles/pressed = SubResource("clear")
+theme_override_styles/focus = SubResource("clear")
+
+[node name="Arrow" type="Polygon2D" parent="Menu/Language"]
+visible = false
+position = Vector2(-16, 51)
+color = Color(0.45,0.255,0.16,1)
+polygon = PackedVector2Array(-12,-11, 6,0, -13,11, -9,0)
+
+[connection signal="pressed" from="Menu/Start" to="." method="_on_start_pressed"]
+[connection signal="focus_entered" from="Menu/Start" to="Menu/Start/Arrow" method="show"]
+[connection signal="focus_exited" from="Menu/Start" to="Menu/Start/Arrow" method="hide"]
+[connection signal="pressed" from="Menu/Exit" to="." method="_on_exit_pressed"]
+[connection signal="focus_entered" from="Menu/Exit" to="Menu/Exit/Arrow" method="show"]
+[connection signal="focus_exited" from="Menu/Exit" to="Menu/Exit/Arrow" method="hide"]
+[connection signal="pressed" from="Menu/Language" to="." method="_on_language_pressed"]
+[connection signal="focus_entered" from="Menu/Language" to="Menu/Language/Arrow" method="show"]
+[connection signal="focus_exited" from="Menu/Language" to="Menu/Language/Arrow" method="hide"]

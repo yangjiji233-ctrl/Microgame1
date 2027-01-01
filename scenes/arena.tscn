@@ -1,0 +1,511 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/arena.gd" id="code"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
+[ext_resource type="Texture2D" path="res://art/bathroom.png" id="cistern"]
+[ext_resource type="Texture2D" path="res://art/hand.png" id="plunger"]
+[ext_resource type="Texture2D" path="res://art/mud.png" id="mud"]
+[ext_resource type="Texture2D" path="res://art/splash.png" id="spray"]
+
+[ext_resource type="Texture2D" path="res://art/noteboard.png" id="note"]
+[ext_resource type="Texture2D" path="res://art/hearts.png" id="hearts"]
+[ext_resource type="Texture2D" path="res://art/survive_en.png" id="goal_en"]
+[ext_resource type="Texture2D" path="res://art/survive_zh.png" id="goal_zh"]
+[ext_resource type="Texture2D" path="res://art/controls.png" id="controls"]
+[ext_resource type="Texture2D" path="res://art/win_en.png" id="win_en"]
+[ext_resource type="Texture2D" path="res://art/win_zh.png" id="win_zh"]
+[ext_resource type="Texture2D" path="res://art/lose_en.png" id="lose_en"]
+[ext_resource type="Texture2D" path="res://art/lose_zh.png" id="lose_zh"]
+
+[sub_resource type="AtlasTexture" id="board_area"]
+atlas = ExtResource("note")
+region = Rect2(400, 519, 1579, 647)
+
+[sub_resource type="StyleBoxTexture" id="card"]
+texture = SubResource("board_area")
+
+[sub_resource type="RectangleShape2D" id="hit_shape"]
+size = Vector2(84, 22)
+
+[sub_resource type="RectangleShape2D" id="pipe_hit_shape"]
+size = Vector2(40, 22)
+
+[node name="Arena" type="Node2D"]
+script = ExtResource("code")
+
+[node name="Bathroom" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+texture_repeat = 3
+texture = ExtResource("cistern")
+region_enabled = true
+region_rect = Rect2(-640, -360, 2560, 1440)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 2
+collision_mask = 1
+
+[node name="Cutaway" type="CollisionPolygon2D" parent="Walls"]
+build_mode = 1
+polygon = PackedVector2Array(420,380, 851,378, 851,398, 849,425, 844,445, 835,462, 824,474, 806,486, 794,489, 775,490, 761,492, 755,498, 754,509, 753,540, 752,579, 753,619, 753,660, 755,698, 752,710, 711,710, 711,668, 710,614, 710,593, 712,553, 712,520, 710,503, 705,491, 700,486, 687,483, 664,483, 610,485, 553,487, 521,487, 486,481, 466,476, 451,469, 440,457, 431,442, 424,428, 421,416, 420,401)
+
+[node name="AirLeft" type="Node2D" parent="."]
+position = Vector2(490, 459)
+scale = Vector2(0.65, 0.65)
+
+[node name="Bubble0" type="Polygon2D" parent="AirLeft"]
+position = Vector2(0, 2)
+color = Color(0.886,0.871,0.71,0.529)
+polygon = PackedVector2Array(-4, -3, -3, -4, 3, -4, 4, -3, 4, 3, 3, 4, -3, 4, -4, 3)
+
+[node name="In" type="Polygon2D" parent="AirLeft/Bubble0"]
+position = Vector2(-3, -3)
+color = Color(0.42,0.506,0.392,0.796)
+polygon = PackedVector2Array(0, 0, 6, 0, 6, 6, 0, 6)
+
+[node name="Light" type="Polygon2D" parent="AirLeft/Bubble0"]
+position = Vector2(-3, -4)
+color = Color(0.973,0.929,0.784,0.71)
+polygon = PackedVector2Array(0, 0, 2, 0, 2, 2, 0, 2)
+
+[node name="Bubble1" type="Polygon2D" parent="AirLeft"]
+position = Vector2(12, -12)
+color = Color(0.886,0.871,0.71,0.529)
+polygon = PackedVector2Array(-3, -2, -2, -3, 2, -3, 3, -2, 3, 2, 2, 3, -2, 3, -3, 2)
+
+[node name="In" type="Polygon2D" parent="AirLeft/Bubble1"]
+position = Vector2(-2, -2)
+color = Color(0.42,0.506,0.392,0.796)
+polygon = PackedVector2Array(0, 0, 4, 0, 4, 4, 0, 4)
+
+[node name="Light" type="Polygon2D" parent="AirLeft/Bubble1"]
+position = Vector2(-2, -3)
+color = Color(0.973,0.929,0.784,0.71)
+polygon = PackedVector2Array(0, 0, 2, 0, 2, 2, 0, 2)
+
+[node name="Bubble2" type="Polygon2D" parent="AirLeft"]
+position = Vector2(8, 13)
+color = Color(0.886,0.871,0.71,0.529)
+polygon = PackedVector2Array(-2, -1, -1, -2, 1, -2, 2, -1, 2, 1, 1, 2, -1, 2, -2, 1)
+
+[node name="In" type="Polygon2D" parent="AirLeft/Bubble2"]
+position = Vector2(-1, -1)
+color = Color(0.42,0.506,0.392,0.796)
+polygon = PackedVector2Array(0, 0, 2, 0, 2, 2, 0, 2)
+
+[node name="Light" type="Polygon2D" parent="AirLeft/Bubble2"]
+position = Vector2(-1, -2)
+color = Color(0.973,0.929,0.784,0.71)
+polygon = PackedVector2Array(0, 0, 2, 0, 2, 2, 0, 2)
+
+[node name="Bubble3" type="Polygon2D" parent="AirLeft"]
+position = Vector2(-13, -18)
+color = Color(0.886,0.871,0.71,0.529)
+polygon = PackedVector2Array(-2, -1, -1, -2, 1, -2, 2, -1, 2, 1, 1, 2, -1, 2, -2, 1)
+
+[node name="In" type="Polygon2D" parent="AirLeft/Bubble3"]
+position = Vector2(-1, -1)
+color = Color(0.42,0.506,0.392,0.796)
+polygon = PackedVector2Array(0, 0, 2, 0, 2, 2, 0, 2)
+
+[node name="Light" type="Polygon2D" parent="AirLeft/Bubble3"]
+position = Vector2(-1, -2)
+color = Color(0.973,0.929,0.784,0.71)
+polygon = PackedVector2Array(0, 0, 2, 0, 2, 2, 0, 2)
+
+[node name="AirMiddle" type="Node2D" parent="."]
+position = Vector2(605, 459)
+scale = Vector2(0.65, 0.65)
+
+[node name="Bubble0" type="Polygon2D" parent="AirMiddle"]
+position = Vector2(0, 2)
+color = Color(0.886,0.871,0.71,0.529)
+polygon = PackedVector2Array(-4, -3, -3, -4, 3, -4, 4, -3, 4, 3, 3, 4, -3, 4, -4, 3)
+
+[node name="In" type="Polygon2D" parent="AirMiddle/Bubble0"]
+position = Vector2(-3, -3)
+color = Color(0.42,0.506,0.392,0.796)
+polygon = PackedVector2Array(0, 0, 6, 0, 6, 6, 0, 6)
+
+[node name="Light" type="Polygon2D" parent="AirMiddle/Bubble0"]
+position = Vector2(-3, -4)
+color = Color(0.973,0.929,0.784,0.71)
+polygon = PackedVector2Array(0, 0, 2, 0, 2, 2, 0, 2)
+
+[node name="Bubble1" type="Polygon2D" parent="AirMiddle"]
+position = Vector2(12, -12)
+color = Color(0.886,0.871,0.71,0.529)
+polygon = PackedVector2Array(-3, -2, -2, -3, 2, -3, 3, -2, 3, 2, 2, 3, -2, 3, -3, 2)
+
+[node name="In" type="Polygon2D" parent="AirMiddle/Bubble1"]
+position = Vector2(-2, -2)
+color = Color(0.42,0.506,0.392,0.796)
+polygon = PackedVector2Array(0, 0, 4, 0, 4, 4, 0, 4)
+
+[node name="Light" type="Polygon2D" parent="AirMiddle/Bubble1"]
+position = Vector2(-2, -3)
+color = Color(0.973,0.929,0.784,0.71)
+polygon = PackedVector2Array(0, 0, 2, 0, 2, 2, 0, 2)
+
+[node name="Bubble2" type="Polygon2D" parent="AirMiddle"]
+position = Vector2(8, 13)
+color = Color(0.886,0.871,0.71,0.529)
+polygon = PackedVector2Array(-2, -1, -1, -2, 1, -2, 2, -1, 2, 1, 1, 2, -1, 2, -2, 1)
+
+[node name="In" type="Polygon2D" parent="AirMiddle/Bubble2"]
+position = Vector2(-1, -1)
+color = Color(0.42,0.506,0.392,0.796)
+polygon = PackedVector2Array(0, 0, 2, 0, 2, 2, 0, 2)
+
+[node name="Light" type="Polygon2D" parent="AirMiddle/Bubble2"]
+position = Vector2(-1, -2)
+color = Color(0.973,0.929,0.784,0.71)
+polygon = PackedVector2Array(0, 0, 2, 0, 2, 2, 0, 2)
+
+[node name="Bubble3" type="Polygon2D" parent="AirMiddle"]
+position = Vector2(-13, -18)
+color = Color(0.886,0.871,0.71,0.529)
+polygon = PackedVector2Array(-2, -1, -1, -2, 1, -2, 2, -1, 2, 1, 1, 2, -1, 2, -2, 1)
+
+[node name="In" type="Polygon2D" parent="AirMiddle/Bubble3"]
+position = Vector2(-1, -1)
+color = Color(0.42,0.506,0.392,0.796)
+polygon = PackedVector2Array(0, 0, 2, 0, 2, 2, 0, 2)
+
+[node name="Light" type="Polygon2D" parent="AirMiddle/Bubble3"]
+position = Vector2(-1, -2)
+color = Color(0.973,0.929,0.784,0.71)
+polygon = PackedVector2Array(0, 0, 2, 0, 2, 2, 0, 2)
+
+[node name="AirRight" type="Node2D" parent="."]
+position = Vector2(785, 459)
+scale = Vector2(0.65, 0.65)
+
+[node name="Bubble0" type="Polygon2D" parent="AirRight"]
+position = Vector2(0, 2)
+color = Color(0.886,0.871,0.71,0.529)
+polygon = PackedVector2Array(-4, -3, -3, -4, 3, -4, 4, -3, 4, 3, 3, 4, -3, 4, -4, 3)
+
+[node name="In" type="Polygon2D" parent="AirRight/Bubble0"]
+position = Vector2(-3, -3)
+color = Color(0.42,0.506,0.392,0.796)
+polygon = PackedVector2Array(0, 0, 6, 0, 6, 6, 0, 6)
+
+[node name="Light" type="Polygon2D" parent="AirRight/Bubble0"]
+position = Vector2(-3, -4)
+color = Color(0.973,0.929,0.784,0.71)
+polygon = PackedVector2Array(0, 0, 2, 0, 2, 2, 0, 2)
+
+[node name="Bubble1" type="Polygon2D" parent="AirRight"]
+position = Vector2(12, -12)
+color = Color(0.886,0.871,0.71,0.529)
+polygon = PackedVector2Array(-3, -2, -2, -3, 2, -3, 3, -2, 3, 2, 2, 3, -2, 3, -3, 2)
+
+[node name="In" type="Polygon2D" parent="AirRight/Bubble1"]
+position = Vector2(-2, -2)
+color = Color(0.42,0.506,0.392,0.796)
+polygon = PackedVector2Array(0, 0, 4, 0, 4, 4, 0, 4)
+
+[node name="Light" type="Polygon2D" parent="AirRight/Bubble1"]
+position = Vector2(-2, -3)
+color = Color(0.973,0.929,0.784,0.71)
+polygon = PackedVector2Array(0, 0, 2, 0, 2, 2, 0, 2)
+
+[node name="Bubble2" type="Polygon2D" parent="AirRight"]
+position = Vector2(8, 13)
+color = Color(0.886,0.871,0.71,0.529)
+polygon = PackedVector2Array(-2, -1, -1, -2, 1, -2, 2, -1, 2, 1, 1, 2, -1, 2, -2, 1)
+
+[node name="In" type="Polygon2D" parent="AirRight/Bubble2"]
+position = Vector2(-1, -1)
+color = Color(0.42,0.506,0.392,0.796)
+polygon = PackedVector2Array(0, 0, 2, 0, 2, 2, 0, 2)
+
+[node name="Light" type="Polygon2D" parent="AirRight/Bubble2"]
+position = Vector2(-1, -2)
+color = Color(0.973,0.929,0.784,0.71)
+polygon = PackedVector2Array(0, 0, 2, 0, 2, 2, 0, 2)
+
+[node name="Bubble3" type="Polygon2D" parent="AirRight"]
+position = Vector2(-13, -18)
+color = Color(0.886,0.871,0.71,0.529)
+polygon = PackedVector2Array(-2, -1, -1, -2, 1, -2, 2, -1, 2, 1, 1, 2, -1, 2, -2, 1)
+
+[node name="In" type="Polygon2D" parent="AirRight/Bubble3"]
+position = Vector2(-1, -1)
+color = Color(0.42,0.506,0.392,0.796)
+polygon = PackedVector2Array(0, 0, 2, 0, 2, 2, 0, 2)
+
+[node name="Light" type="Polygon2D" parent="AirRight/Bubble3"]
+position = Vector2(-1, -2)
+color = Color(0.973,0.929,0.784,0.71)
+polygon = PackedVector2Array(0, 0, 2, 0, 2, 2, 0, 2)
+
+[node name="Target" type="Node2D" parent="."]
+position = Vector2(713, 451)
+z_index = 2
+visible = false
+
+[node name="Stain" type="Polygon2D" parent="Target"]
+color = Color(0.85,0.25,0.13,0.16)
+polygon = PackedVector2Array(-42,-11, 42,-11, 42,11, -42,11)
+
+[node name="Edge0" type="Polygon2D" parent="Target"]
+position = Vector2(-42, -11)
+scale = Vector2(1, 1)
+color = Color(0.19,0.09,0.05,1)
+polygon = PackedVector2Array(-1,-1, 15,-1, 15,4, 4,4, 4,9, -1,9)
+
+[node name="Mark0" type="Polygon2D" parent="Target"]
+position = Vector2(-42, -11)
+scale = Vector2(1, 1)
+color = Color(1,0.58,0.34,1)
+polygon = PackedVector2Array(0,0, 14,0, 14,3, 3,3, 3,8, 0,8)
+
+[node name="Edge1" type="Polygon2D" parent="Target"]
+position = Vector2(-42, 11)
+scale = Vector2(1, -1)
+color = Color(0.19,0.09,0.05,1)
+polygon = PackedVector2Array(-1,-1, 15,-1, 15,4, 4,4, 4,9, -1,9)
+
+[node name="Mark1" type="Polygon2D" parent="Target"]
+position = Vector2(-42, 11)
+scale = Vector2(1, -1)
+color = Color(1,0.58,0.34,1)
+polygon = PackedVector2Array(0,0, 14,0, 14,3, 3,3, 3,8, 0,8)
+
+[node name="Edge2" type="Polygon2D" parent="Target"]
+position = Vector2(42, -11)
+scale = Vector2(-1, 1)
+color = Color(0.19,0.09,0.05,1)
+polygon = PackedVector2Array(-1,-1, 15,-1, 15,4, 4,4, 4,9, -1,9)
+
+[node name="Mark2" type="Polygon2D" parent="Target"]
+position = Vector2(42, -11)
+scale = Vector2(-1, 1)
+color = Color(1,0.58,0.34,1)
+polygon = PackedVector2Array(0,0, 14,0, 14,3, 3,3, 3,8, 0,8)
+
+[node name="Edge3" type="Polygon2D" parent="Target"]
+position = Vector2(42, 11)
+scale = Vector2(-1, -1)
+color = Color(0.19,0.09,0.05,1)
+polygon = PackedVector2Array(-1,-1, 15,-1, 15,4, 4,4, 4,9, -1,9)
+
+[node name="Mark3" type="Polygon2D" parent="Target"]
+position = Vector2(42, 11)
+scale = Vector2(-1, -1)
+color = Color(1,0.58,0.34,1)
+polygon = PackedVector2Array(0,0, 14,0, 14,3, 3,3, 3,8, 0,8)
+
+[node name="Arrow" type="Polygon2D" parent="Target"]
+position = Vector2(0, -6)
+color = Color(0.20,0.09,0.07,1)
+polygon = PackedVector2Array(-10, -36, -5, -36, -5, -41, 5,-41, 5,-36, 10,-36, 10,-32, 0,-23, -10,-32)
+
+[node name="Fill" type="Polygon2D" parent="Target/Arrow"]
+color = Color(1,0.64,0.38,1)
+polygon = PackedVector2Array(-8,-34, -3,-34, -3,-39, 3,-39, 3,-34, 8,-34, 0,-26)
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector2(713, 451)
+
+[node name="Plunger" type="Node2D" parent="."]
+position = Vector2(573, 349)
+
+[node name="Sleeve" type="Sprite2D" parent="Plunger"]
+position = Vector2(-56.5, -711)
+scale = Vector2(1,24)
+texture = ExtResource("plunger")
+region_enabled = true
+region_rect = Rect2(483, 30, 67, 14)
+
+[node name="Grip" type="Sprite2D" parent="Plunger"]
+position = Vector2(-27, -272)
+texture = ExtResource("plunger")
+region_enabled = true
+region_rect = Rect2(475, 24, 142, 548)
+
+[node name="Stain" type="Node2D" parent="Plunger"]
+position = Vector2(0, -124)
+visible = false
+
+[node name="Impact" type="Node2D" parent="."]
+position = Vector2(713, 451)
+visible = false
+
+[node name="Water" type="Node2D" parent="."]
+position = Vector2(713, 451)
+visible = false
+
+[node name="Mark" type="Sprite2D" parent="Plunger/Stain"]
+position = Vector2(-2, 0)
+scale = Vector2(1, 1)
+texture = ExtResource("mud")
+
+[node name="Drops" type="Sprite2D" parent="Water"]
+position = Vector2(0, 3)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("spray")
+
+[node name="Mud" type="Sprite2D" parent="Water"]
+position = Vector2(0, -9)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("mud")
+
+[node name="Water" type="Sprite2D" parent="Impact"]
+position = Vector2(0, -6)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("spray")
+
+[node name="Hit" type="Area2D" parent="."]
+position = Vector2(-300, -300)
+collision_layer = 0
+collision_mask = 1
+
+[node name="Cup" type="CollisionShape2D" parent="Hit"]
+shape = SubResource("hit_shape")
+
+[node name="Pressure" type="CollisionShape2D" parent="Hit"]
+shape = SubResource("pipe_hit_shape")
+disabled = true
+
+[node name="HUD" type="Control" parent="."]
+offset_left = 0
+offset_top = 0
+offset_right = 1280
+offset_bottom = 720
+mouse_filter = 2
+
+[node name="Heart1" type="Sprite2D" parent="HUD"]
+position = Vector2(62, 60)
+scale = Vector2(0.82, 0.82)
+texture_filter = 2
+texture = ExtResource("hearts")
+region_enabled = true
+region_rect = Rect2(22, 33, 64, 54)
+
+[node name="Heart2" type="Sprite2D" parent="HUD"]
+position = Vector2(112, 60)
+scale = Vector2(0.82, 0.82)
+texture_filter = 2
+texture = ExtResource("hearts")
+region_enabled = true
+region_rect = Rect2(86, 33, 64, 54)
+
+[node name="Heart3" type="Sprite2D" parent="HUD"]
+position = Vector2(162, 60)
+scale = Vector2(0.82, 0.82)
+texture_filter = 2
+texture = ExtResource("hearts")
+region_enabled = true
+region_rect = Rect2(150, 33, 64, 54)
+
+[node name="Intro" type="ColorRect" parent="."]
+offset_left = -640
+offset_top = -360
+offset_right = 1920
+offset_bottom = 1080
+color = Color(0.059,0.059,0.043,0.553)
+
+[node name="Card" type="Panel" parent="Intro"]
+offset_left = 952
+offset_top = 471
+offset_right = 1608
+offset_bottom = 737
+texture_filter = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("card")
+
+[node name="GoalEN" type="Sprite2D" parent="Intro/Card"]
+position = Vector2(329, 69)
+scale = Vector2(1.08, 1.08)
+texture = ExtResource("goal_en")
+
+[node name="GoalZH" type="Sprite2D" parent="Intro/Card"]
+visible = false
+position = Vector2(323, 69)
+scale = Vector2(0.74, 0.74)
+texture = ExtResource("goal_zh")
+
+[node name="Controls" type="Sprite2D" parent="Intro/Card"]
+position = Vector2(328, 167)
+scale = Vector2(1.16, 1.16)
+texture = ExtResource("controls")
+
+[node name="Rule" type="ColorRect" parent="Intro/Card"]
+offset_left = 173
+offset_top = 231
+offset_right = 483
+offset_bottom = 234
+pivot_offset = Vector2(155, 1.5)
+color = Color(0.56, 0.26, 0.2, 0.85)
+
+[node name="Result" type="ColorRect" parent="."]
+offset_left = -640
+offset_top = -360
+offset_right = 1920
+offset_bottom = 1080
+color = Color(0.059,0.059,0.043,0.553)
+visible = false
+
+[node name="Card" type="Panel" parent="Result"]
+texture_filter = 2
+offset_left = 983
+offset_top = 599
+offset_right = 1577
+offset_bottom = 841
+mouse_filter = 2
+theme_override_styles/panel = SubResource("card")
+
+[node name="WinEN" type="Sprite2D" parent="Result/Card"]
+visible = false
+position = Vector2(297, 121)
+scale = Vector2(0.375, 0.375)
+texture = ExtResource("win_en")
+region_enabled = true
+region_rect = Rect2(786, 714, 720, 257)
+
+[node name="WinZH" type="Sprite2D" parent="Result/Card"]
+visible = false
+position = Vector2(297, 121)
+scale = Vector2(0.375, 0.375)
+texture = ExtResource("win_zh")
+region_enabled = true
+region_rect = Rect2(761, 678, 857, 305)
+
+[node name="LoseEN" type="Sprite2D" parent="Result/Card"]
+visible = false
+position = Vector2(297, 121)
+scale = Vector2(0.375, 0.375)
+texture = ExtResource("lose_en")
+region_enabled = true
+region_rect = Rect2(661, 709, 938, 254)
+
+[node name="LoseZH" type="Sprite2D" parent="Result/Card"]
+visible = false
+position = Vector2(297, 121)
+scale = Vector2(0.375, 0.375)
+texture = ExtResource("lose_zh")
+region_enabled = true
+region_rect = Rect2(673, 704, 944, 278)
+
+[node name="IntroTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="RoundTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="StunTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="ReturnTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="Cooldown" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="body_entered" from="Hit" to="." method="_on_hit_body_entered"]
+[connection signal="timeout" from="IntroTimer" to="." method="start_game"]
+[connection signal="timeout" from="RoundTimer" to="." method="_on_round_timer_timeout"]
+[connection signal="timeout" from="StunTimer" to="." method="aim"]
+[connection signal="timeout" from="ReturnTimer" to="." method="_on_return_timer_timeout"]
