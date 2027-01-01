@@ -1,4 +1,4 @@
-GAME1 Won't Leave the Toilet
+## GAME1 Won't Leave the Toilet
 
 Play as a stubborn piece of poo that refuses to be flushed. Survive for **15 seconds** with at least one heart left. When the plunger marks your position, move away from the mark or jump to splash the hand. The splash interrupts the attack for 1.8 seconds and takes 4.5 seconds to recharge.
 
@@ -20,5 +20,3 @@ Tested on Windows with **Godot 4.7.2**, standard GDScript build, Compatibility r
 | Rise and dive | W / S | Left stick or D-pad |
 | Jump and splash | Shift or left click | A |
 | Return to menu | Esc | B |
-
-Dive over the narrow opening on the right side of the bowl. The plunger cannot fit down the pipe, but the pressure can still hit you. Each hit costs one heart. After the result appears, the game returns to the menu automatically.
