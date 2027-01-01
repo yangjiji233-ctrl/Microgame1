@@ -1,4 +1,4 @@
-# 微型GAME1-Won't Leave the Toilet
+GAME1 Won't Leave the Toilet
 
 Play as a stubborn piece of poo that refuses to be flushed. Survive for **15 seconds** with at least one heart left. When the plunger marks your position, move away from the mark or jump to splash the hand. The splash interrupts the attack for 1.8 seconds and takes 4.5 seconds to recharge.
 
@@ -22,19 +22,3 @@ Tested on Windows with **Godot 4.7.2**, standard GDScript build, Compatibility r
 | Return to menu | Esc | B |
 
 Dive over the narrow opening on the right side of the bowl. The plunger cannot fit down the pipe, but the pressure can still hit you. Each hit costs one heart. After the result appears, the game returns to the menu automatically.
-
-## Project guide
-
-This repository contains the first microgame. The three scenes have matching scripts.
-
-| Scene | What to look for |
-| --- | --- |
-| [main.tscn](scenes/main.tscn) · [main.gd](scripts/main.gd) | Menu buttons, language selection and starting a fresh round |
-| [player.tscn](scenes/player.tscn) · [player.gd](scripts/player.gd) | Movement, the two collision shapes and the jump |
-| [arena.tscn](scenes/arena.tscn) · [arena.gd](scripts/arena.gd) | Countdown, warning marker, plunger hit boxes, hearts and results |
-
-The `art` folder includes PNGs and their Godot import settings. Godot generates its local `.godot` cache on first import.
-
-## Development note
-
-ChatGPT and Codex assisted with GDScript, scene setup, artwork integration, debugging and testing. The project was reviewed against the Week 1–9 materials. Tests covered both languages, winning and losing a round, switching collision shapes, splash timing and returning to the menu. Gamepad controls were checked with simulated input.
