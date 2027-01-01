@@ -1,14 +1,11 @@
 ## GAME1 Won't Leave the Toilet
 
-Play as a stubborn piece of poo that refuses to be flushed. Survive for **15 seconds** with at least one heart left. When the plunger marks your position, move away from the mark or jump to splash the hand. The splash interrupts the attack for 1.8 seconds and takes 4.5 seconds to recharge.
+Play as a stubborn piece of poo that refuses to be flushed. Survive for **15 seconds** with at least one heart left. When the plunger marks your position, move away from the mark or jump to splash the hand.
 
 ## Run the game
 
 1. [Download the project ZIP](https://github.com/yangjiji233-ctrl/Microgame1-Wont-Leave-the-Toilet/archive/refs/heads/main.zip) and extract it.
-2. Open the Godot Project Manager. Choose **Import**, select the extracted `project.godot` and wait for the artwork to import.
-3. Press **F5** to play. The game starts in full screen. Click **English** on the left of the paper roll to switch to Chinese.
-
-Tested on Windows with **Godot 4.7.2**, standard GDScript build, Compatibility renderer. No add-ons are required.
+2. Press **F5** to play. The game starts in full screen. Click **English** on the left of the paper roll to switch to Chinese.
 
 ## Controls
 
