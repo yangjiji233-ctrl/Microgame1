@@ -16,6 +16,14 @@
 [ext_resource type="Texture2D" path="res://art/win_zh.png" id="win_zh"]
 [ext_resource type="Texture2D" path="res://art/lose_en.png" id="lose_en"]
 [ext_resource type="Texture2D" path="res://art/lose_zh.png" id="lose_zh"]
+[ext_resource type="AudioStream" path="res://audio/chase.ogg" id="audio_chase"]
+[ext_resource type="AudioStream" path="res://audio/squeak.wav" id="audio_squeak"]
+[ext_resource type="AudioStream" path="res://audio/plunger.wav" id="audio_plunger"]
+[ext_resource type="AudioStream" path="res://audio/hurt.wav" id="audio_hurt"]
+[ext_resource type="AudioStream" path="res://audio/splash.wav" id="audio_splash"]
+[ext_resource type="AudioStream" path="res://audio/shake.wav" id="audio_shake"]
+[ext_resource type="AudioStream" path="res://audio/stayed.wav" id="audio_stayed"]
+[ext_resource type="AudioStream" path="res://audio/flush.wav" id="audio_flush"]
 
 [sub_resource type="AtlasTexture" id="board_area"]
 atlas = ExtResource("note")
@@ -503,6 +511,38 @@ one_shot = true
 
 [node name="Cooldown" type="Timer" parent="."]
 one_shot = true
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("audio_chase")
+volume_db = -5.0
+
+[node name="WarningSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("audio_squeak")
+volume_db = -14.0
+
+[node name="PlungeSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("audio_plunger")
+volume_db = -8.0
+
+[node name="HurtSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("audio_hurt")
+volume_db = -10.0
+
+[node name="SplashSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("audio_splash")
+volume_db = -8.0
+
+[node name="ShakeSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("audio_shake")
+volume_db = -11.0
+
+[node name="WinSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("audio_stayed")
+volume_db = -10.0
+
+[node name="LoseSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("audio_flush")
+volume_db = -9.0
 
 [connection signal="body_entered" from="Hit" to="." method="_on_hit_body_entered"]
 [connection signal="timeout" from="IntroTimer" to="." method="start_game"]

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/player.gd" id="code"]
 [ext_resource type="Texture2D" path="res://art/avatar.png" id="rebel"]
+[ext_resource type="AudioStream" path="res://audio/bubble.wav" id="audio_bubble"]
 
 [sub_resource type="CapsuleShape2D" id="swim"]
 radius = 24.0
@@ -31,3 +32,8 @@ disabled = true
 texture = ExtResource("rebel")
 region_enabled = true
 region_rect = Rect2(654, 422, 118, 58)
+
+[node name="DiveSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("audio_bubble")
+volume_db = -14.0
+pitch_scale = 0.55

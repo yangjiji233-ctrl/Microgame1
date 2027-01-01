@@ -42,12 +42,14 @@ func place_button(button, x, y, width, height):
 	button.size = Vector2(width, height)
 
 func _on_language_pressed():
+	$MenuSound.play()
 	chinese = not chinese
 	update_language()
 	if mouse_click:
 		focus_start()
 
 func _on_start_pressed():
+	$StartSound.play()
 	$Menu.visible = false
 	game = game_scene.instantiate()
 	game.chinese = chinese

@@ -54,6 +54,7 @@ func start_game():
 	state = "playing"
 	$Player.playing = true
 	$RoundTimer.start(ROUND_TIME)
+	$Music.play()
 	aim()
 
 # Lock the target once, so the player has time to dodge.
@@ -63,6 +64,7 @@ func aim():
 	$Plunger/Stain.visible = false
 	$Target.position = $Player.position
 	$Target.visible = true
+	$WarningSound.play()
 
 	# The bottom of the cup is 11 pixels below the centre of the hit box.
 	var landing = $Target.position + Vector2(0, 11)
@@ -75,9 +77,11 @@ func aim():
 		landing.y = PIPE_TOP
 		$Target.scale.x = 40.0 / 84.0
 		$Impact.scale.x = 0.35
+		$PlungeSound.pitch_scale = 0.72
 	else:
 		$Target.scale.x = 1
 		$Impact.scale.x = 1
+		$PlungeSound.pitch_scale = randf_range(0.94, 1.06)
 
 	move_plunger(landing)
 
@@ -107,6 +111,7 @@ func land():
 	$Hit.position = $Target.position
 	$Impact.position = $Target.position
 	$Impact.visible = true
+	$PlungeSound.play()
 
 func clear_hit():
 	$Hit.position = OFF_SCREEN
@@ -122,10 +127,12 @@ func _on_hit_body_entered(body):
 	var hearts = [$HUD/Heart1, $HUD/Heart2, $HUD/Heart3]
 	hearts[lives].modulate.a = 0.18
 	$Player.hurt()
+	$HurtSound.play()
 	if lives == 0:
 		end_game(false)
 
 func stop_attack():
+	$WarningSound.stop()
 	$StunTimer.stop()
 	if attack:
 		attack.kill()
@@ -137,6 +144,7 @@ func splash():
 	$Cooldown.start(COOLDOWN)
 	$StunTimer.start(STUN_TIME)
 	$Player.jump()
+	$SplashSound.play()
 	$Water.position = $Player.position
 	$Water.visible = true
 
@@ -151,6 +159,7 @@ func shake_hand():
 	if state != "playing":
 		return
 	$Plunger/Stain.visible = true
+	$ShakeSound.play()
 	var shake = create_tween().set_loops(4)
 	shake.tween_property($Plunger, "rotation_degrees", -7.0, 0.08)
 	shake.tween_property($Plunger, "rotation_degrees", 6.0, 0.16)
@@ -165,6 +174,14 @@ func end_game(won):
 	$RoundTimer.stop()
 	stop_attack()
 	$Water.visible = false
+	$Music.stop()
+	$SplashSound.stop()
+	$ShakeSound.stop()
+	if won:
+		$WinSound.play()
+	else:
+		$LoseSound.play()
+
 	$Result/Card/WinEN.visible = won and not chinese
 	$Result/Card/WinZH.visible = won and chinese
 	$Result/Card/LoseEN.visible = not won and not chinese

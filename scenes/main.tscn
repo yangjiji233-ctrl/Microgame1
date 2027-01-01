@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" path="res://art/title_en.png" id="en_title"]
 [ext_resource type="Texture2D" path="res://art/language_en.png" id="en_lang"]
 [ext_resource type="Texture2D" path="res://art/buttons_en.png" id="en_items"]
+[ext_resource type="AudioStream" path="res://audio/bubble.wav" id="audio_bubble"]
 
 [sub_resource type="StyleBoxEmpty" id="clear"]
 
@@ -145,6 +146,16 @@ visible = false
 position = Vector2(-16, 51)
 color = Color(0.45,0.255,0.16,1)
 polygon = PackedVector2Array(-12,-11, 6,0, -13,11, -9,0)
+
+[node name="MenuSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("audio_bubble")
+volume_db = -13.0
+pitch_scale = 1.18
+
+[node name="StartSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("audio_bubble")
+volume_db = -10.0
+pitch_scale = 0.86
 
 [connection signal="pressed" from="Menu/Start" to="." method="_on_start_pressed"]
 [connection signal="focus_entered" from="Menu/Start" to="Menu/Start/Arrow" method="show"]

@@ -51,6 +51,7 @@ func turn_into_pipe(diving):
 	$Dive.disabled = not diving
 
 	if diving:
+		$DiveSound.play()
 		$Body/Avatar.rotation_degrees = 90
 		$Body/Avatar.scale = Vector2(0.69, 0.60)
 	else:

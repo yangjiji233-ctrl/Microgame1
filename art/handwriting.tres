@@ -1,0 +1,10 @@
+[gd_resource type="SystemFont" format=3]
+
+[sub_resource type="SystemFont" id="zh"]
+font_names = PackedStringArray("KaiTi", "STKaiti", "Kaiti SC", "Microsoft YaHei")
+font_weight = 700
+
+[resource]
+font_names = PackedStringArray("Segoe Print", "Ink Free", "Comic Sans MS", "Chalkboard SE")
+font_weight = 700
+fallbacks = Array[Font]([SubResource("zh")])
