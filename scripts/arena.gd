@@ -10,6 +10,7 @@ const STUN_TIME = 1.8
 const OFF_SCREEN = Vector2(-300, -300)
 
 var chinese = false
+var show_gamepad = false
 var state = "intro"
 var lives = 3
 var attack
@@ -17,6 +18,8 @@ var attack
 func _ready():
 	$Intro/Card/GoalEN.visible = not chinese
 	$Intro/Card/GoalZH.visible = chinese
+	$Intro/Card/Controls.visible = not show_gamepad
+	$Intro/Card/GamepadControls.visible = show_gamepad
 	$IntroTimer.start(3.6)
 	var bar = create_tween()
 	bar.tween_property($Intro/Card/Rule, "scale:x", 0.0, 3.6)

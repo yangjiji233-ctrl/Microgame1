@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" path="res://art/survive_en.png" id="goal_en"]
 [ext_resource type="Texture2D" path="res://art/survive_zh.png" id="goal_zh"]
 [ext_resource type="Texture2D" path="res://art/controls.png" id="controls"]
+[ext_resource type="Texture2D" path="res://art/gamepad_controls.png" id="pad_controls"]
 [ext_resource type="Texture2D" path="res://art/win_en.png" id="win_en"]
 [ext_resource type="Texture2D" path="res://art/win_zh.png" id="win_zh"]
 [ext_resource type="Texture2D" path="res://art/lose_en.png" id="lose_en"]
@@ -439,6 +440,14 @@ texture = ExtResource("goal_zh")
 position = Vector2(328, 167)
 scale = Vector2(1.16, 1.16)
 texture = ExtResource("controls")
+
+[node name="GamepadControls" type="Polygon2D" parent="Intro/Card"]
+visible = false
+position = Vector2(142, 89)
+scale = Vector2(1.16, 1.16)
+color = Color(0.99127, 1, 1.01604, 1)
+texture = ExtResource("pad_controls")
+polygon = PackedVector2Array(23, 18, 134, 18, 142, 25, 188, 25, 197, 18, 298, 18, 298, 114, 223, 114, 217, 111, 170, 111, 145, 108, 133, 111, 123, 118, 23, 118)
 
 [node name="Rule" type="ColorRect" parent="Intro/Card"]
 offset_left = 173
